@@ -14,6 +14,9 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('Tickets API')
+    .setDescription(
+      'Mesa de ayuda: registro, login con JWT, roles y flujo de estados de tickets.',
+    )
     .setVersion('1.0')
     .addBearerAuth()
     .build();
