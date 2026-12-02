@@ -10,6 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import { ChangeStatusDto } from './dto/change-status.dto';
 import { TicketsService } from './tickets.service';
 import { CreateTicketDto } from './dto/create-ticket.dto';
 import { UpdateTicketDto } from './dto/update-ticket.dto';
@@ -48,5 +49,13 @@ export class TicketsController {
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.ticketsService.remove(id);
+  }
+    @Roles('TECH', 'ADMIN')
+  @Patch(':id/status')
+  cambiarEstado(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: ChangeStatusDto,
+  ) {
+    return this.ticketsService.cambiarEstado(id, dto.status);
   }
 }
